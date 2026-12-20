@@ -810,7 +810,7 @@ footer{max-width:1120px;margin:clamp(56px,8vw,96px) auto 0;padding-top:20px;bord
           const { done, value } = await rd.read();
           if (done) break;
           parts.push(value); got += value.length;
-          if (t === token) load.textContent = total
+          if (t === token) load.textContent = total && got <= total
             ? `Carregando ${m.name}… ${Math.round(got / total * 100)}%`
             : `Carregando ${m.name}… ${(got / 1048576).toFixed(1)} MB`;
         }
