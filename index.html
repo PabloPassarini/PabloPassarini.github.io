@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfólio de Pablo Passarini</title>
+<meta name="claude:search" content="Portfólio pessoal de um pesquisador em ciência da computação e robótica, com pesquisa, projeto premiado em hackathon da NASA com fotos e links, publicações, eventos, experiência, equipe de robótica, modelagem 3D com visualizador interativo de vários modelos, galerias de fotos que ampliam ao clicar, formação e contato. Abre com uma ilustração de uma cidade colonial com igreja barroca e um drone em rota de inspeção; o resto da página é escuro e minimalista, com cartões arredondados no estilo de páginas de produto. Também é um site pessoal, currículo online ou página acadêmica.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;
+--bg:#000;--tile:#1c1c1e;--tile2:#2c2c2e;--ink:#f5f5f7;--mute:#a1a1a6;--dim:#86868b;--line:rgba(255,255,255,.13);
+--link:#2997ff;--btn:#0071e3;--r:28px;--gut:max(5vw,16px);
+--font:"SF Pro Display","SF Pro Text",-apple-system,BlinkMacSystemFont,Inter,"Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--font);letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:3px solid var(--link);outline-offset:3px;border-radius:8px}
+h1,h2,h3{margin:0;letter-spacing:-.022em}
+h2{font-size:clamp(34px,5vw,52px);line-height:1.05;font-weight:700;margin-bottom:14px}
+h3{font-size:clamp(20px,2vw,24px);line-height:1.2;font-weight:600;margin-bottom:10px}
+p{margin:0 0 12px}
+.band{padding-block:clamp(72px,10vw,136px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin-inline:auto}
+.head{text-align:center;max-width:760px;margin:0 auto clamp(40px,5vw,64px)}
+.head p{font-size:clamp(17px,1.7vw,21px);color:var(--mute);margin:0}
+.eyebrow{font-size:15px;font-weight:600;color:var(--dim);margin-bottom:10px}
+.tile{background:var(--tile);border-radius:var(--r);padding:clamp(26px,4vw,48px)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:999px;font:500 17px var(--font);letter-spacing:-.01em;background:var(--btn);color:#fff;border:0;cursor:pointer;text-decoration:none}
+.btn:hover{text-decoration:none;filter:brightness(1.1)}
+.btn.ghost{background:transparent;color:var(--link);box-shadow:inset 0 0 0 1px var(--link)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+
+/* cabeçalho */
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 16px;padding:0 var(--gut);background:rgba(22,22,23,.84);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+.top .me{font-weight:600;font-size:17px;color:var(--ink);padding-block:12px}
+.top .me:hover{text-decoration:none}
+.top nav{display:flex;gap:2px;max-width:100%;scrollbar-width:none}
+.top nav::-webkit-scrollbar{display:none}
+.top nav a{padding:13px 10px;color:#d2d2d7;font-size:14px}
+.top nav a:hover{color:#fff;text-decoration:none}
+@media(min-width:900px){.top{position:sticky;top:0;z-index:10}}
+
+/* abertura ilustrada: segue o tema claro ou escuro do visitante */
+.hero{color-scheme:light dark;
+--ink:light-dark(#13203a,#edf1f7);--mute:light-dark(#4b586e,#a9b4c6);--blue:light-dark(#1f56b3,#86adf3);--acc:light-dark(#d33a1a,#ff7050);
+--sky1:light-dark(#6fb2ea,#050b18);--sky2:light-dark(#dcefff,#1b2d52);
+--far:light-dark(#a6bccd,#1a2944);--mid:light-dark(#7aa386,#15263a);--near:light-dark(#58876a,#112032);
+--tree:light-dark(#3f7a52,#123229);--tree2:light-dark(#2f6040,#0b211c);
+--wall:light-dark(#fdfaf4,#4a5772);--wall2:light-dark(#e4ddd0,#36425c);--wall3:light-dark(#f3d48c,#5f5640);--wall4:light-dark(#d3e3f4,#3e4c68);
+--stone:light-dark(#7b837c,#69738a);--stone2:light-dark(#5f675f,#4c5568);--roof:light-dark(#bb542f,#6c3527);--roof2:light-dark(#8e3c20,#4a2219);
+--win:light-dark(#2d3d5c,#ffd27a);--hole:light-dark(#26324a,#070d1a);--ochre:light-dark(#c47f1c,#b07c2e);
+--street:light-dark(#9a9ea6,#1d2638);--street2:light-dark(#868a92,#283247);
+--orb:light-dark(#fff1b3,#eef2ff);--star:light-dark(transparent,#ffffff);--cloud:light-dark(#ffffff,#22355c);--halo:light-dark(#e4f2ff,#0d1a33);
+--dr:light-dark(#27324a,#dfe6f3);--dr2:light-dark(#3c4864,#b9c4d8);
+background:linear-gradient(var(--sky1),var(--sky2) 78%);color:var(--ink);padding-top:clamp(32px,6vw,88px);overflow:hidden}
+:root[data-theme=light] .hero{color-scheme:light}:root[data-theme=dark] .hero{color-scheme:dark}
+.hero .in{max-width:1240px;margin-inline:auto;padding-inline:var(--gut);box-sizing:content-box}
+.hero .txt{position:relative;z-index:1;max-width:540px}
+.kick{font-weight:600;margin-bottom:10px}
+.hero h1{font-size:clamp(40px,5.6vw,52px);line-height:1.05;font-weight:700;letter-spacing:-.03em;margin-bottom:16px}
+.lead{max-width:34em}
+.hero .cta{margin-top:22px}
+.hero .btn.ghost{color:var(--ink);box-shadow:inset 0 0 0 1.5px currentColor}
+.soc{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:10px}
+.soc a{color:var(--ink);font-weight:600;padding-block:10px}
+.hero svg{display:block;width:100%;height:auto;margin-top:12px}
+.lbl{font:600 30px var(--font);fill:var(--ink);stroke:var(--halo);stroke-width:8px;paint-order:stroke;stroke-linejoin:round}
+.lbl.s{font-size:24px;font-weight:500;fill:var(--mute)}
+.bob{animation:bob 3.2s ease-in-out infinite}
+.route{stroke-dasharray:14 12;animation:dash 2.2s linear infinite}
+@keyframes bob{50%{transform:translateY(-9px)}}
+@keyframes dash{to{stroke-dashoffset:-26}}
+@media(min-width:1100px){.hero svg{margin-top:-13vw}}
+@media(max-width:700px){.hero svg{aspect-ratio:3/2}}
+
+/* pesquisa */
+.steps{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.steps li{background:var(--tile2);border-radius:16px;padding:16px;position:relative}
+.steps b{display:block;font-weight:600}
+.steps span{display:block;color:var(--mute);font-size:15px;line-height:1.4;margin-top:4px}
+.steps li:not(:last-child)::after{content:"›";position:absolute;right:-9px;top:50%;transform:translateY(-55%);color:var(--dim);font-size:22px;z-index:1}
+@media(max-width:560px){.steps{grid-template-columns:1fr}.steps li::after{display:none}}
+.tile .sub{font-weight:600;margin:26px 0 8px}
+.tile ul{margin:0;padding-left:18px;color:var(--mute)}
+.tile ul li{margin-bottom:8px}
+.tile p{color:var(--mute)}
+.tile h3+p,.tile .lead2{color:var(--ink)}
+
+/* prêmio */
+.nasa{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:20px}
+.nasa .ph{aspect-ratio:4/5;height:100%}
+@media(max-width:900px){.nasa .ph{aspect-ratio:4/3;height:auto}}
+.badge{width:88px;height:88px;border-radius:20px;margin-bottom:20px}
+.figs{display:flex;flex-wrap:wrap;gap:16px 48px;align-items:flex-end;margin:24px 0 28px}
+.fig b{display:block;font-size:clamp(60px,6.4vw,88px);font-weight:700;letter-spacing:-.05em;line-height:.9}
+.fig span{display:block;font-size:15px;margin-top:10px;color:var(--mute);max-width:13em}
+.fig.hot b{background:linear-gradient(120deg,#ff9f45,#ff3b30);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* publicações */
+.pubs{list-style:none;padding:0;margin:0;border-bottom:1px solid var(--line)}
+.pubs li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:4px 28px;padding:26px 0;border-top:1px solid var(--line)}
+.pubs time{color:var(--dim);font-size:15px;padding-top:2px}
+.pubs h3{font-size:clamp(18px,1.8vw,20px);margin-bottom:6px}
+.pubs p{margin:0;color:var(--mute);font-size:15px}
+.chip{display:inline-block;font-size:13px;font-weight:500;padding:3px 10px;border-radius:999px;background:var(--tile2);color:var(--ink);margin-right:8px}
+@media(max-width:600px){.pubs li{grid-template-columns:1fr}}
+
+/* fotos */
+.ph{aspect-ratio:4/3;border-radius:20px;overflow:hidden;display:grid;place-items:center;text-align:center;padding:16px;color:var(--dim);font-size:14px;background:var(--tile)}
+.ph:has(img){padding:0}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+button.ph{width:100%;border:0;font:inherit;cursor:zoom-in;position:relative}
+button.ph img{position:absolute;inset:0}
+button.ph:hover img{transform:scale(1.03)}
+.count{position:absolute;right:12px;bottom:12px;background:rgba(0,0,0,.62);color:#fff;font-size:13px;font-weight:500;padding:4px 10px;border-radius:999px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#lb{border:0;padding:0;background:transparent;width:min(92vw,1200px);max-width:none;max-height:none;overflow:visible;color:var(--ink)}
+#lb::backdrop{background:rgba(0,0,0,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#lb figure{margin:0;display:grid;justify-items:center}
+#lb img{max-width:100%;max-height:80vh;border-radius:16px;object-fit:contain}
+#lb figcaption{color:var(--mute);font-size:15px;margin-top:14px;text-align:center}
+#lb .ibtn{position:fixed;z-index:1}
+.lbx{top:16px;right:16px}
+.lbp,.lbn{top:50%;transform:translateY(-50%)}
+.lbp{left:12px}.lbn{right:12px}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:28px 20px}
+.ev h3{margin-top:16px;font-size:20px}
+.ev .meta{color:var(--dim);font-size:15px;margin-bottom:6px}
+.ev p{font-size:16px;color:var(--mute)}
+
+/* experiência */
+.xp{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
+@media(max-width:860px){.xp{grid-template-columns:1fr}}
+.job{padding:24px 0;border-top:1px solid var(--line)}
+.job:first-child{border-top:0;padding-top:0}
+.job p{margin:0;color:var(--mute);font-size:15px}
+.job .org{color:var(--ink);font-weight:500}
+.job ul{margin:10px 0 0;padding-left:18px;color:var(--mute)}
+.job li{margin-bottom:4px}
+.stat .big{font-size:clamp(30px,3.6vw,42px);font-weight:700;letter-spacing:-.03em;line-height:1.08;margin:4px 0 26px;color:var(--ink)}
+.stat .big em{font-style:normal;color:var(--link)}
+.bar{margin-bottom:16px;font-size:15px;color:var(--mute)}
+.bar i{display:block;height:10px;border-radius:5px;background:#48484a;margin-top:8px}
+.bar.on i{background:var(--link)}
+.stat .note{font-size:15px;color:var(--dim);margin:22px 0 0;padding-top:18px;border-top:1px solid var(--line)}
+
+/* robocap */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(28px,4vw,56px);align-items:center}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+.split p{color:var(--mute);font-size:19px}
+.pgrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px}
+.pgrid .ph:first-child{grid-row:span 2;aspect-ratio:auto;min-height:100%}
+@media(max-width:520px){.pgrid{grid-template-columns:1fr}.pgrid .ph:first-child{grid-row:auto;aspect-ratio:4/3}}
+
+/* visualizador 3D */
+.viewer{position:relative;border-radius:var(--r);overflow:hidden;height:clamp(360px,56vw,640px);background:radial-gradient(ellipse at 50% 42%,#34343a 0%,#17171a 52%,#050505 100%)}
+.viewer canvas{display:block;width:100%;height:100%;cursor:grab}
+.viewer canvas:active{cursor:grabbing}
+.vload{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:15px;padding:24px;text-align:center}
+.vbar{position:absolute;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;padding:clamp(16px,3vw,28px);pointer-events:none}
+.vbar>*{pointer-events:auto}
+.vbar h3{margin:0}
+.vbar p{margin:2px 0 0;color:var(--mute);font-size:15px}
+.vbtns{display:flex;gap:8px}
+.ibtn{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center;cursor:pointer;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.ibtn:hover{background:rgba(255,255,255,.24)}
+.ibtn svg{width:20px;height:20px}
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:20px}
+.pill{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--tile);color:var(--ink);font:500 15px var(--font);cursor:pointer}
+.pill[aria-pressed=true]{background:var(--ink);color:#000}
+.hint{text-align:center;color:var(--dim);font-size:14px;margin:16px 0 0}
+
+/* formação e competências */
+.tl{list-style:none;padding:0;margin:8px 0 0;border-left:1px solid var(--line)}
+.tl li{position:relative;padding:0 0 26px 24px}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:-6px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--tile);box-shadow:inset 0 0 0 2px var(--dim)}
+.tl li:first-child::before{background:var(--link);box-shadow:none}
+.tl h3{font-size:18px;margin-bottom:2px}
+.tl .when{color:var(--dim);font-size:15px}
+.tl p{margin:6px 0 0;font-size:15px;color:var(--mute)}
+.skills{margin:8px 0 0;display:grid;gap:20px}
+.skills dt{font-weight:600;margin-bottom:8px}
+.skills dd{margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.skills dd span{font-size:14px;padding:5px 12px;border-radius:999px;background:var(--tile2);color:var(--ink)}
+
+/* contato */
+.contact{text-align:center}
+.contact .mail{font-size:clamp(24px,4vw,44px);font-weight:600;letter-spacing:-.025em;color:var(--ink);overflow-wrap:anywhere;display:inline-block;margin:8px 0 28px}
+.contact .cta{justify-content:center}
+footer{max-width:1120px;margin:clamp(56px,8vw,96px) auto 0;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--dim);text-align:center}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="me" href="#inicio">Pablo Passarini</a>
+  <nav class="scroll" aria-label="Seções">
+    <a href="#pesquisa">Pesquisa</a>
+    <a href="#nasa">NASA</a>
+    <a href="#publicacoes">Publicações</a>
+    <a href="#eventos">Eventos</a>
+    <a href="#experiencia">Experiência</a>
+    <a href="#robocap">Robocap</a>
+    <a href="#modelagem">Modelagem 3D</a>
+    <a href="#formacao">Formação</a>
+    <a href="#contato">Contato</a>
+  </nav>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="in">
+    <div class="txt">
+      <p class="kick">Doutorando em Ciência da Computação · UFOP</p>
+      <h1>Pablo Passarini</h1>
+      <p class="lead">Pesquiso Sim-to-Real e robótica: como levar para robôs de verdade o que eles aprendem em simulação. No mestrado, usei aprendizado por reforço para planejar rotas de drones que inspecionam construções históricas e precisam parar para trocar de bateria.</p>
+      <div class="cta">
+        <a class="btn" href="#pesquisa">Conheça a pesquisa</a>
+        <a class="btn ghost" href="#contato">Fale comigo</a>
+      </div>
+      <div class="soc">
+        <a href="https://www.linkedin.com/in/pablo-passarini-82749218b/">LinkedIn</a>
+        <a href="https://github.com/PabloPassarini">GitHub</a>
+        <a href="http://lattes.cnpq.br/7038620047968631">Lattes</a>
+      </div>
+    </div>
+  </div>
+
+  <svg viewBox="0 0 1600 760" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="Ilustração: cidade colonial com igreja barroca de duas torres, um drone percorrendo uma rota de inspeção ao redor da igreja e uma base de troca de bateria no morro">
+    <g id="stars"></g>
+    <circle cx="1490" cy="110" r="84" fill="var(--orb)" opacity=".25"/>
+    <circle cx="1490" cy="110" r="46" fill="var(--orb)"/>
+    <g fill="var(--cloud)" opacity=".9">
+      <ellipse cx="1210" cy="142" rx="70" ry="22"/><ellipse cx="1250" cy="126" rx="44" ry="26"/><ellipse cx="1180" cy="132" rx="34" ry="20"/>
+      <ellipse cx="560" cy="236" rx="60" ry="18"/><ellipse cx="590" cy="222" rx="36" ry="20"/>
+    </g>
+
+    <!-- serra ao fundo com o Itacolomi -->
+    <path fill="var(--far)" d="M0 470C120 440 230 400 300 356L352 316 368 300 372 282 386 279 390 293 398 291 402 271 413 269 417 298 448 334C540 404 690 402 820 384 950 366 1100 392 1250 372 1400 352 1500 382 1600 362V760H0Z"/>
+    <text class="lbl s" x="392" y="254" text-anchor="middle">Itacolomi</text>
+
+    <!-- morros -->
+    <path fill="var(--mid)" d="M0 600C140 562 300 522 470 506L650 500C760 498 820 470 900 456 1000 440 1150 450 1260 470 1400 496 1500 470 1600 480V760H0Z"/>
+    <g id="village"></g>
+
+    <!-- base de troca de bateria -->
+    <ellipse cx="560" cy="500" rx="50" ry="11" fill="var(--hole)"/>
+    <ellipse cx="560" cy="498" rx="40" ry="8" fill="none" stroke="var(--acc)" stroke-width="3"/>
+    <rect x="606" y="458" width="44" height="42" rx="4" fill="var(--wall)" stroke="var(--stone2)" stroke-width="3"/>
+    <rect x="615" y="467" width="26" height="22" rx="3" fill="none" stroke="var(--hole)" stroke-width="3"/>
+    <rect x="641" y="473" width="4" height="10" fill="var(--hole)"/>
+    <rect x="619" y="471" width="6" height="14" fill="var(--blue)"/><rect x="626" y="471" width="6" height="14" fill="var(--blue)"/>
+    <path d="M636 470l-6 10h5l-3 8 8-11h-5l3-7z" fill="var(--acc)"/>
+    <g transform="translate(560 482) scale(.5)">
+      <rect x="-60" y="-4" width="120" height="7" rx="3" fill="var(--dr2)"/>
+      <rect x="-28" y="-12" width="56" height="22" rx="8" fill="var(--dr)"/>
+      <ellipse cx="-56" cy="-14" rx="28" ry="5" fill="var(--dr)" opacity=".45"/><ellipse cx="56" cy="-14" rx="28" ry="5" fill="var(--dr)" opacity=".45"/>
+      <path d="M-18 10l-8 18M18 10l8 18" stroke="var(--dr)" stroke-width="5"/>
+    </g>
+    <text class="lbl" x="498" y="496" text-anchor="end">troca de bateria</text>
+
+    <!-- morro da igreja, árvores e escadaria -->
+    <path fill="var(--near)" d="M760 700C800 620 850 588 900 582H1220C1280 592 1330 630 1380 700Z"/>
+    <g id="stairs"></g>
+    <g>
+      <rect x="846" y="560" width="8" height="34" fill="var(--roof2)"/><circle cx="850" cy="546" r="28" fill="var(--tree)"/><path d="M822 546a28 28 0 0 0 28 28V518a28 28 0 0 0-28 28z" fill="var(--tree2)"/>
+      <rect x="1271" y="566" width="7" height="30" fill="var(--roof2)"/><circle cx="1274" cy="554" r="23" fill="var(--tree)"/><path d="M1251 554a23 23 0 0 0 23 23V531a23 23 0 0 0-23 23z" fill="var(--tree2)"/>
+    </g>
+    <rect x="860" y="556" width="400" height="26" fill="var(--wall2)"/>
+    <rect x="856" y="552" width="408" height="7" fill="var(--stone)"/>
+    <path d="M884 556H1236L1196 566H850Z" fill="var(--hole)" opacity=".18"/>
+
+    <!-- igreja barroca -->
+    <g>
+      <rect x="890" y="300" width="80" height="256" fill="var(--wall)"/><rect x="890" y="300" width="24" height="256" fill="var(--wall2)"/>
+      <rect x="1150" y="300" width="80" height="256" fill="var(--wall)"/><rect x="1150" y="300" width="24" height="256" fill="var(--wall2)"/>
+      <rect x="884" y="372" width="92" height="10" fill="var(--stone)"/><rect x="1144" y="372" width="92" height="10" fill="var(--stone)"/>
+      <rect x="882" y="296" width="96" height="10" fill="var(--stone)"/><rect x="1142" y="296" width="96" height="10" fill="var(--stone)"/>
+      <path d="M915 364V334a15 15 0 0 1 30 0V364Z" fill="var(--hole)"/><path d="M1175 364V334a15 15 0 0 1 30 0V364Z" fill="var(--hole)"/>
+      <path d="M922 358q8-22 16 0z" fill="#c9a227"/><path d="M1182 358q8-22 16 0z" fill="#c9a227"/>
+      <circle cx="930" cy="438" r="12" fill="var(--hole)" stroke="var(--stone)" stroke-width="5"/><circle cx="1190" cy="438" r="12" fill="var(--hole)" stroke="var(--stone)" stroke-width="5"/>
+      <rect x="898" y="278" width="64" height="20" fill="var(--wall)"/><rect x="1158" y="278" width="64" height="20" fill="var(--wall)"/>
+      <path d="M892 282C892 234 968 234 968 282Z" fill="var(--stone)"/><path d="M892 282C892 234 930 238 930 247V282Z" fill="var(--stone2)"/>
+      <path d="M1152 282C1152 234 1228 234 1228 282Z" fill="var(--stone)"/><path d="M1152 282C1152 234 1190 238 1190 247V282Z" fill="var(--stone2)"/>
+      <rect x="924" y="226" width="12" height="16" fill="var(--stone)"/><rect x="1184" y="226" width="12" height="16" fill="var(--stone)"/>
+      <path d="M930 196v30M921 206h18M1190 196v30M1181 206h18" stroke="var(--stone2)" stroke-width="4"/>
+      <rect x="970" y="330" width="180" height="226" fill="var(--wall)"/>
+      <path d="M970 342C990 342 998 320 1020 315 1040 311 1046 292 1060 272 1074 292 1080 311 1100 315 1122 320 1130 342 1150 342Z" fill="var(--wall)" stroke="var(--stone)" stroke-width="6" stroke-linejoin="round"/>
+      <circle cx="1000" cy="332" r="7" fill="var(--stone)"/><circle cx="1120" cy="332" r="7" fill="var(--stone)"/>
+      <path d="M1060 236v34M1049 248h22" stroke="var(--stone2)" stroke-width="5"/>
+      <rect x="964" y="300" width="12" height="256" fill="var(--stone)"/><rect x="1144" y="300" width="12" height="256" fill="var(--stone)"/>
+      <rect x="884" y="300" width="8" height="256" fill="var(--stone)"/><rect x="1228" y="300" width="8" height="256" fill="var(--stone)"/>
+      <circle cx="1060" cy="404" r="30" fill="var(--stone)"/><circle cx="1060" cy="404" r="21" fill="var(--wall2)"/><path d="M1048 412q12-26 24 0q-12 8-24 0z" fill="var(--stone)"/>
+      <path d="M990 432V392a13 13 0 0 1 26 0V432Z" fill="var(--win)" stroke="var(--blue)" stroke-width="4"/>
+      <path d="M1104 432V392a13 13 0 0 1 26 0V432Z" fill="var(--win)" stroke="var(--blue)" stroke-width="4"/>
+      <path d="M1026 556V488a34 34 0 0 1 68 0V556Z" fill="var(--stone)"/>
+      <path d="M1036 556V494a24 24 0 0 1 48 0V556Z" fill="var(--blue)"/>
+      <path d="M1060 474v82" stroke="var(--hole)" stroke-width="2" opacity=".5"/>
+      <circle cx="1060" cy="456" r="8" fill="var(--stone)"/>
+      <rect x="882" y="546" width="356" height="10" fill="var(--stone)"/>
+    </g>
+
+    <!-- rota do drone -->
+    <path class="route" d="M560 470C620 380 720 330 840 280 900 255 960 200 1060 196 1170 192 1260 210 1300 236 1330 256 1352 262 1380 258" fill="none" stroke="var(--acc)" stroke-width="5" stroke-linecap="round"/>
+    <g fill="var(--halo)" stroke="var(--acc)" stroke-width="4">
+      <circle cx="840" cy="280" r="8"/><circle cx="1060" cy="196" r="8"/><circle cx="1300" cy="236" r="8"/>
+    </g>
+    <text class="lbl" x="650" y="322" text-anchor="end">rota de inspeção</text>
+
+    <!-- drone inspecionando a torre -->
+    <polygon points="1372,272 1240,330 1240,470" fill="var(--acc)" opacity=".14"/>
+    <g transform="translate(1380 258)">
+      <g class="bob">
+        <rect x="-62" y="-4" width="124" height="7" rx="3" fill="var(--dr2)"/>
+        <rect x="-60" y="-14" width="6" height="12" fill="var(--dr2)"/><rect x="54" y="-14" width="6" height="12" fill="var(--dr2)"/>
+        <ellipse cx="-57" cy="-16" rx="32" ry="5" fill="var(--dr)" opacity=".45"/><ellipse cx="57" cy="-16" rx="32" ry="5" fill="var(--dr)" opacity=".45"/>
+        <rect x="-62" y="-19" width="10" height="5" rx="2" fill="var(--dr)"/><rect x="52" y="-19" width="10" height="5" rx="2" fill="var(--dr)"/>
+        <rect x="-30" y="-13" width="60" height="24" rx="9" fill="var(--dr)"/>
+        <rect x="-22" y="-9" width="44" height="5" rx="2" fill="var(--dr2)"/>
+        <path d="M-18 10l-9 20h-8M18 10l9 20h8" fill="none" stroke="var(--dr)" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="-10" cy="16" r="9" fill="var(--hole)"/><circle cx="-12" cy="16" r="3.5" fill="var(--acc)"/>
+        <circle cx="-57" cy="2" r="3" fill="var(--acc)"/><circle cx="57" cy="2" r="3" fill="var(--acc)"/>
+      </g>
+    </g>
+
+    <!-- casario em primeiro plano e rua de pedra -->
+    <g id="houses"></g>
+    <rect x="0" y="700" width="1600" height="60" fill="var(--street)"/>
+    <g id="cobbles"></g>
+  </svg>
+</section>
+
+<section class="band" id="pesquisa">
+  <div class="wrap">
+    <div class="head">
+      <h2>Pesquisa</h2>
+      <p>De rotas de drones para construções históricas a robôs que aprendem em simulação.</p>
+    </div>
+    <div class="grid2">
+      <article class="tile">
+        <p class="eyebrow">Doutorado · em andamento · UFOP</p>
+        <h3>Sim-to-Real e robótica</h3>
+        <p>Treinar um robô em simulação é rápido, barato e seguro, mas o que funciona no simulador nem sempre funciona no mundo físico. Minha pesquisa de doutorado trata dessa passagem: transferir para robôs reais os comportamentos aprendidos em simulação.</p>
+        <ol class="steps">
+          <li><b>Simulação</b><span>o robô aprende em um ambiente virtual</span></li>
+          <li><b>Transferência</b><span>a política aprendida enfrenta as diferenças do mundo real</span></li>
+          <li><b>Robô real</b><span>o comportamento roda no hardware</span></li>
+        </ol>
+      </article>
+      <article class="tile">
+        <p class="eyebrow">Mestrado · dissertação defendida em 09/11/2026 · UFOP</p>
+        <h3>Planejamento de rotas de drones com reabastecimento para inspeções de construções históricas usando aprendizado por reforço</h3>
+        <p>Drones ajudam a inspecionar construções históricas, mas a bateria dura pouco. A dissertação usa aprendizado por reforço para planejar a rota de inspeção levando em conta as paradas para trocar de bateria.</p>
+        <p class="sub">Trabalhos ligados à dissertação</p>
+        <ul>
+          <li>Revisão sistemática sobre inteligência computacional para rotas com reabastecimento, apresentada no ISCMI 2025 e publicada no IEEE Xplore</li>
+          <li>Comparação de métodos tabulares de aprendizado por reforço com restrição de energia para o problema de roteamento de veículos capacitado, artigo do ISSC 2026 que aguarda publicação</li>
+          <li>Pôsteres no Encontro de Saberes da UFOP em 2025 e 2026</li>
+        </ul>
+      </article>
+    </div>
+
+  </div>
+</section>
+
+<section class="band" id="nasa">
+  <div class="wrap">
+    <div class="head">
+      <h2>NASA Space Apps Challenge 2026</h2>
+      <p>Hackathon internacional da NASA, etapa de Ouro Preto · novembro de 2026.</p>
+    </div>
+    <div class="nasa">
+      <button class="ph" type="button" data-set="nasa" data-i="0" aria-label="Ampliar a foto da equipe Earth Dev Defense"><img src="fotos/nasa-1.jpg" alt="Equipe Earth Dev Defense segurando dois foguetes no NASA Space Apps Challenge 2026, em Ouro Preto" loading="lazy" style="object-position:50% 66%"></button>
+      <div class="tile">
+        <img class="badge" src="fotos/nasa-emblema.webp" alt="Emblema da equipe Earth Dev Defense" width="88" height="88" loading="lazy">
+        <p class="eyebrow">Equipe Earth Dev Defense</p>
+        <h3>Onde na Terra dá para ensaiar a vida na Lua e em Marte?</h3>
+        <p>Comparamos relevo, cobertura do solo, temperatura e geologia de lugares da Terra com regiões da Lua e de Marte, usando dados abertos da NASA. O resultado é um site interativo que mostra, para cada alvo, os lugares da Terra mais parecidos e em que aspectos eles se parecem. O projeto foi indicado ao julgamento global.</p>
+        <div class="figs">
+          <div class="fig hot"><b>1º</b><span>lugar na etapa de Ouro Preto</span></div>
+          <div class="fig"><b>17</b><span>variáveis de dados abertos da NASA</span></div>
+        </div>
+        <div class="cta">
+          <a class="btn" href="https://earthdevdefense.github.io/">Ver o projeto</a>
+          <a class="btn ghost" href="https://github.com/earthdevdefense/space-analogs">Código no GitHub</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="publicacoes">
+  <div class="wrap">
+    <div class="head">
+      <h2>Publicações e apresentações</h2>
+      <p>Conferências nacionais e internacionais, de 2022 a 2026.</p>
+    </div>
+    <ol class="pubs">
+      <li><time>nov 2026</time><div><h3>Planejamento de Rotas de Drones com Reabastecimento para Inspeções de Construções Históricas Usando Aprendizado por Reforço</h3><p><span class="chip">Pôster</span>Encontro de Saberes UFOP 2026</p></div></li>
+      <li><time>jun 2026</time><div><h3>Energy-Aware Reinforcement Learning for the Capacitated Vehicle Routing Problem: A Comparative Analysis of Tabular Methods</h3><p><span class="chip">Artigo</span>ISSC 2026 · Limerick, Irlanda · aguardando publicação</p></div></li>
+      <li><time>nov 2025</time><div><h3>Computational Intelligence for Path Planning with Refueling – A Systematic Review</h3><p><span class="chip">Oral, em inglês</span>ISCMI 2025 · Rio de Janeiro · <a href="https://ieeexplore.ieee.org/document/11358450/">IEEE Xplore</a></p></div></li>
+      <li><time>nov 2025</time><div><h3>Aprendizado por Reforço para Planejamento de Rotas de Drones com Trocas de Baterias em Inspeções de Construções</h3><p><span class="chip">Pôster</span>X Mostra da Pós-Graduação, Encontro de Saberes UFOP</p></div></li>
+      <li><time>nov 2022</time><div><h3>Sistema de Geração de Dados Faltantes em Séries Temporais Climatológicas usando Triangulação, Aprendizado e Meta-Aprendizado de Máquina</h3><p><span class="chip">Pôster</span>GeoInfo 2022 · <a href="http://mtc-m16c.sid.inpe.br/col/sid.inpe.br/mtc-m16c/2022/12.16.17.27/doc/thisInformationItemHomePage.html">Anais</a></p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="eventos">
+  <div class="wrap">
+    <div class="head">
+      <h2>Eventos</h2>
+      <p>Onde apresentei meus trabalhos.</p>
+    </div>
+    <div class="gal">
+      <article class="ev">
+        <button class="ph" type="button" data-set="iscmi" data-i="0" aria-label="Ver as 3 fotos do ISCMI 2025"><img src="fotos/iscmi-1.jpg" alt="Pablo na sala da apresentação oral do ISCMI 2025" loading="lazy"><span class="count">3 fotos</span></button>
+        <h3>ISCMI 2025</h3>
+        <p class="meta">Rio de Janeiro · novembro de 2025</p>
+        <p>Apresentação oral, em inglês, da revisão sistemática sobre planejamento de rotas com reabastecimento.</p>
+      </article>
+      <article class="ev">
+        <button class="ph" type="button" data-set="saberes25" data-i="0" aria-label="Ampliar a foto do Encontro de Saberes 2025"><img src="fotos/saberes-2025-1.jpg" alt="Pablo ao lado do pôster no Encontro de Saberes 2025" loading="lazy" style="object-position:50% 18%"></button>
+        <h3>Encontro de Saberes 2025</h3>
+        <p class="meta">UFOP · novembro de 2025</p>
+        <p>Pôster na X Mostra da Pós-Graduação sobre rotas de drones com troca de baterias.</p>
+      </article>
+      <article class="ev">
+        <button class="ph" type="button" data-set="saberes26" data-i="0" aria-label="Ampliar a foto do Encontro de Saberes 2026"><img src="fotos/saberes-2026-1.jpg" alt="Pablo ao lado do pôster no Encontro de Saberes 2026" loading="lazy" style="object-position:50% 40%"></button>
+        <h3>Encontro de Saberes 2026</h3>
+        <p class="meta">UFOP · novembro de 2026</p>
+        <p>Pôster sobre a dissertação de mestrado.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="experiencia">
+  <div class="wrap">
+    <div class="head">
+      <h2>Experiência</h2>
+      <p>Automação, dados e ensino.</p>
+    </div>
+    <div class="xp">
+      <div>
+        <div class="job">
+          <h3>Estágio de Docência · Programação I</h3>
+          <p><span class="org">UFOP</span> · abr – jul 2026</p>
+          <ul><li>Monitoria, elaboração de trabalhos práticos, aplicação de provas e regência de uma aula sob supervisão.</li></ul>
+        </div>
+        <div class="job">
+          <h3>Analista de Sistemas</h3>
+          <p><span class="org">COOPEROURO</span> · jan – mar 2025</p>
+          <ul>
+            <li>Relatórios gerenciais e operacionais em SQL; suporte aos sistemas TOTVS, Zanthus e RMS.</li>
+            <li>Automações em Python, incluindo o mapeamento automático de IPs ativos na rede.</li>
+          </ul>
+        </div>
+        <div class="job">
+          <h3>Estágio em TI e Gestão de Projetos</h3>
+          <p><span class="org">COOPEL Engenharia</span> · set 2023 – set 2024</p>
+          <ul>
+            <li>RPA para gerar cronogramas e EAP automaticamente.</li>
+            <li>Mapeamento de processos internos e criação de ferramentas para ganho de eficiência operacional.</li>
+          </ul>
+        </div>
+        <div class="job">
+          <h3>Estágio em Gestão de Projetos de Engenharia</h3>
+          <p><span class="org">CEMIG</span> · abr – ago 2023</p>
+          <ul><li>Ferramentas em VBA para migração de dados e apoio à gestão de equipamentos de fornecedores (Huawei, Siemens).</li></ul>
+        </div>
+      </div>
+      <aside class="tile stat">
+        <p class="eyebrow">Cronogramas e EAP na COOPEL Engenharia</p>
+        <p class="big">De 2 a 3 dias para <em>menos de 1 hora</em></p>
+        <div class="bar">Antes: trabalho manual<i style="width:100%"></i></div>
+        <div class="bar on">Depois: com RPA<i style="width:5%"></i></div>
+        <p class="note">O código desses projetos pertence às empresas e não pode ser publicado. Por isso, aqui descrevo o problema e o resultado de cada um.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="robocap">
+  <div class="wrap split">
+    <div>
+      <h2>Robocap</h2>
+      <p>Na UFSJ, fui líder de eletrônica da Robocap, a equipe de robótica da universidade.</p>
+    </div>
+    <div class="pgrid">
+      <button class="ph" type="button" data-set="robocap" data-i="0" aria-label="Ampliar a foto da equipe Robocap"><img src="fotos/robocap-1.jpg" alt="Equipe Robocap ao lado do banner do robô Hermes, em 2022" loading="lazy"></button>
+      <button class="ph" type="button" data-set="robocap" data-i="1" aria-label="Ampliar o render do robô"><img src="fotos/robocap-2.jpg" alt="Render de um robô da equipe" loading="lazy"></button>
+      <button class="ph" type="button" data-set="robocap" data-i="2" aria-label="Ampliar a foto do robô escrevendo"><img src="fotos/robocap-3.jpg" alt="Robô com lápis escrevendo o nome da equipe, cercado de assinaturas" loading="lazy"></button>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="modelagem">
+  <div class="wrap">
+    <div class="head">
+      <h2>Modelagem 3D</h2>
+      <p>Aprendi sozinho a modelar no Fusion 360. Gire os modelos para ver cada detalhe.</p>
+    </div>
+    <div class="pills" id="pills" hidden></div>
+    <div class="viewer" id="viewer">
+      <div class="vload" id="vload">Carregando modelo…</div>
+      <div class="vbar">
+        <div><h3 id="vname">Evolution</h3><p id="vnote">Modelado no Fusion 360</p></div>
+        <div class="vbtns">
+          <button class="ibtn" id="vspin" type="button" aria-pressed="true" aria-label="Pausar rotação automática">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+          </button>
+          <button class="ibtn" id="vreset" type="button" aria-label="Voltar à vista inicial">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <p class="hint">Arraste para girar · Ctrl + rolagem ou pinça para aproximar</p>
+  </div>
+</section>
+
+<section class="band" id="formacao">
+  <div class="wrap">
+    <div class="head">
+      <h2>Formação e competências</h2>
+    </div>
+    <div class="grid2">
+      <div class="tile">
+        <h3>Formação</h3>
+        <ol class="tl">
+          <li><h3>Doutorado em Ciência da Computação</h3><span class="when">UFOP · em andamento</span><p>Linha de pesquisa em Sim-to-Real e robótica.</p></li>
+          <li><h3>Mestrado em Ciência da Computação</h3><span class="when">UFOP · mar 2025 – nov 2026</span></li>
+          <li><h3>Bacharelado em Engenharia de Telecomunicações</h3><span class="when">UFSJ · fev 2019 – set 2024</span><p>TCC sobre complexidade de redes neurais em séries temporais. Iniciação científica (FAPEMIG) em aprendizado de máquina para dados meteorológicos.</p></li>
+          <li><h3>Técnico em Automação Industrial</h3><span class="when">IFMG Ouro Preto · jun 2016 – fev 2019</span></li>
+        </ol>
+      </div>
+      <div class="tile">
+        <h3>Competências</h3>
+        <dl class="skills">
+          <div><dt>Linguagens</dt><dd><span>Python</span><span>C</span><span>C++</span><span>Java</span><span>SQL</span></dd></div>
+          <div><dt>IA e dados</dt><dd><span>Aprendizado por reforço</span><span>Redes neurais</span><span>Otimização combinatória (TSP/VRP)</span><span>Análise de dados</span></dd></div>
+          <div><dt>Ferramentas</dt><dd><span>PostgreSQL</span><span>Power BI</span><span>Power Automate</span><span>VBA</span><span>MS Project</span><span>LaTeX</span><span>AutoCAD</span><span>SolidWorks</span><span>Fusion 360</span></dd></div>
+          <div><dt>Idiomas</dt><dd><span>Português, nativo</span><span>Inglês C1 (EF SET 74/100)</span><span>Espanhol</span></dd></div>
+          <div><dt>Certificações</dt><dd><span>Python para Data Science e ML (Udemy)</span><span>Redes Neurais em Python (Udemy)</span><span>SWT-3000 (Siemens)</span></dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contato">
+  <div class="wrap">
+    <h2>Contato</h2>
+    <a class="mail" href="mailto:pablo4passarini@gmail.com">pablo4passarini@gmail.com</a>
+    <div class="cta">
+      <button class="btn" id="copy" type="button">Copiar e-mail</button>
+      <a class="btn ghost" href="https://www.linkedin.com/in/pablo-passarini-82749218b/">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/PabloPassarini">GitHub</a>
+      <a class="btn ghost" href="http://lattes.cnpq.br/7038620047968631">Currículo Lattes</a>
+    </div>
+  </div>
+  <footer>Pablo Passarini · Ouro Preto, MG</footer>
+</section>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+
+  // estrelas (só aparecem no tema escuro)
+  const st = [[720,40],[790,96],[860,30],[940,120],[1010,60],[1100,28],[1160,90],[1300,50],[1360,150],[1560,40],[1580,190],[680,150],[1040,150],[1420,230],[60,60],[200,120],[320,40],[460,90]];
+  $('stars').innerHTML = st.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i%3?1.6:2.6}" fill="var(--star)"/>`).join('');
+
+  // casinhas no morro
+  const vl = [[130,566,34,24],[184,554,30,22],[236,546,38,26],[296,536,32,22],[346,528,36,24],[404,520,30,22],[1290,482,34,24],[1342,490,30,22],[1398,494,36,26],[1458,486,32,22],[1514,480,34,24]];
+  $('village').innerHTML = vl.map(([x,y,w,h])=>`<rect x="${x}" y="${y-h}" width="${w}" height="${h}" fill="var(--wall)"/><path d="M${x-4} ${y-h}H${x+w+4}L${x+w-6} ${y-h-12}H${x+6}Z" fill="var(--roof)"/><rect x="${x+w/2-4}" y="${y-h+8}" width="8" height="10" fill="var(--win)"/>`).join('');
+
+  // escadaria da igreja
+  let s = '';
+  for (let k = 0; k < 9; k++) s += `<rect x="${1010-k*6}" y="${582+k*15}" width="${100+k*12}" height="15" fill="var(--stone)"/><rect x="${1010-k*6}" y="${582+k*15}" width="${100+k*12}" height="3" fill="var(--wall2)"/>`;
+  $('stairs').innerHTML = s;
+
+  // casario colonial
+  const walls = ['var(--wall)','var(--wall3)','var(--wall)','var(--wall4)'];
+  const frames = ['var(--blue)','var(--ochre)','var(--roof2)'];
+  const rows = [[0,[110,92,128,100,118,96,124,112],[150,118,172,134,160,120,146,128]],[1262,[102,126,108,104,120],[142,166,124,150,136]]];
+  let h = '', n = 0;
+  for (const [x0,ws,hs] of rows) {
+    let x = x0;
+    ws.forEach((w,k) => {
+      const ht = hs[k], t = 700 - ht, f = frames[n % 3], wl = walls[n % 4];
+      n++;
+      h += `<rect x="${x}" y="${t}" width="${w}" height="${ht}" fill="${wl}"/><rect x="${x}" y="${t}" width="6" height="${ht}" fill="var(--wall2)"/>`;
+      h += `<path d="M${x-8} ${t}H${x+w+8}L${x+w-12} ${t-30}H${x+12}Z" fill="var(--roof)"/><rect x="${x-8}" y="${t}" width="${w+16}" height="6" fill="var(--roof2)"/>`;
+      const c = Math.max(2, Math.floor(w / 40)), g = w / c;
+      for (let j = 0; j < c; j++) {
+        const cx = x + g * (j + .5);
+        h += `<rect x="${cx-12}" y="${t+20}" width="24" height="38" fill="${f}"/><rect x="${cx-8}" y="${t+24}" width="16" height="30" fill="var(--win)"/><rect x="${cx-16}" y="${t+57}" width="32" height="4" fill="var(--hole)"/>`;
+        h += j === Math.floor(c / 2)
+          ? `<rect x="${cx-13}" y="650" width="26" height="50" fill="${f}"/><rect x="${cx-1}" y="654" width="2" height="46" fill="var(--hole)" opacity=".4"/>`
+          : `<rect x="${cx-11}" y="652" width="22" height="30" fill="${f}"/><rect x="${cx-7}" y="656" width="14" height="22" fill="var(--win)"/>`;
+      }
+      x += w;
+    });
+  }
+  $('houses').innerHTML = h;
+
+  // pedras da rua
+  let cb = '';
+  for (let k = 0; k < 62; k++) cb += `<rect x="${k*26+(k%3)*6}" y="${712+(k%4)*11}" width="16" height="5" rx="2.5" fill="var(--street2)"/>`;
+  $('cobbles').innerHTML = cb;
+
+  // copiar e-mail
+  const b = $('copy');
+  b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('pablo4passarini@gmail.com'); b.textContent = 'E-mail copiado'; }
+    catch (e) { b.textContent = 'Não deu para copiar'; }
+    setTimeout(() => { b.textContent = 'Copiar e-mail'; }, 2200);
+  });
+}
+</script>
+
+<dialog id="lb" aria-label="Fotos">
+  <figure><img id="lbimg" alt=""><figcaption id="lbcap"></figcaption></figure>
+  <button class="ibtn lbx" id="lbclose" type="button" aria-label="Fechar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <button class="ibtn lbp" id="lbprev" type="button" aria-label="Foto anterior">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+  </button>
+  <button class="ibtn lbn" id="lbnext" type="button" aria-label="Próxima foto">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+  </button>
+</dialog>
+
+<script>
+{
+  // fotos ampliadas
+  const $ = id => document.getElementById(id);
+  const sets = {
+    iscmi: [
+      ['fotos/iscmi-1.jpg', 'Na sala da apresentação oral do ISCMI 2025, no Rio de Janeiro'],
+      ['fotos/iscmi-2.jpg', 'Selfie na sala da conferência'],
+      ['fotos/iscmi-3.jpg', 'Certificado da apresentação oral do artigo']
+    ],
+    saberes25: [['fotos/saberes-2025-1.jpg', 'Pôster na X Mostra da Pós-Graduação, Encontro de Saberes 2025']],
+    saberes26: [['fotos/saberes-2026-1.jpg', 'Pôster sobre a dissertação no Encontro de Saberes 2026']],
+    nasa: [
+      ['fotos/nasa-1.jpg', 'Equipe Earth Dev Defense no NASA Space Apps Challenge 2026, em Ouro Preto'],
+      ['fotos/nasa-emblema.webp', 'Emblema da equipe Earth Dev Defense']
+    ],
+    robocap: [
+      ['fotos/robocap-1.jpg', 'Equipe Robocap ao lado do banner do robô Hermes, em 2022'],
+      ['fotos/robocap-2.jpg', 'Render de um robô da equipe'],
+      ['fotos/robocap-3.jpg', 'Robô com lápis escrevendo o nome da equipe, cercado de assinaturas']
+    ]
+  };
+  const lb = $('lb'), img = $('lbimg'), cap = $('lbcap');
+  let set = [], at = 0;
+  const paint = () => {
+    img.src = set[at][0];
+    img.alt = set[at][1];
+    cap.textContent = set.length > 1 ? `${set[at][1]} · ${at + 1} de ${set.length}` : set[at][1];
+    $('lbprev').hidden = $('lbnext').hidden = set.length < 2;
+  };
+  const step = d => { at = (at + d + set.length) % set.length; paint(); };
+  document.querySelectorAll('button.ph[data-set]').forEach(b => b.addEventListener('click', () => {
+    set = sets[b.dataset.set] || [];
+    if (!set.length) return;
+    at = +b.dataset.i || 0;
+    paint();
+    if (lb.showModal) lb.showModal(); else lb.setAttribute('open', '');
+  }));
+  const close = () => { if (lb.close) lb.close(); else lb.removeAttribute('open'); };
+  $('lbclose').addEventListener('click', close);
+  $('lbprev').addEventListener('click', () => step(-1));
+  $('lbnext').addEventListener('click', () => step(1));
+  lb.addEventListener('click', e => { if (e.target === lb || e.target.tagName === 'FIGURE') close(); });
+  lb.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft' && set.length > 1) step(-1);
+    if (e.key === 'ArrowRight' && set.length > 1) step(1);
+  });
+}
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  // Cada modelo vem do Fusion 360 em OBJ e é convertido para um arquivo .json compacto em models/.
+  // rot gira o modelo (em graus) e view é a direção de onde a câmera olha no início.
+  const models = [
+    { name: 'Evolution', file: 'models/evolution.json', size: '330 KB', rot: [0, 0, 0], view: [.45, .35, 1] },
+    { name: 'Opala 6 cilindros', file: 'models/opala.json', size: '300 KB', rot: [0, 0, 0], view: [.45, .35, 1] }
+  ];
+
+  const box = $('viewer'), load = $('vload');
+  const fail = msg => { load.hidden = false; load.textContent = msg; };
+
+  if (!window.THREE || !THREE.OrbitControls) {
+    fail('Não foi possível carregar o visualizador 3D.');
+  } else {
+    let renderer = null;
+    try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) { renderer = null; }
+    if (!renderer) {
+      fail('Seu navegador não conseguiu abrir o visualizador 3D.');
+    } else {
+      renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+      renderer.outputEncoding = THREE.sRGBEncoding;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.0;
+      box.prepend(renderer.domElement);
+
+      const scene = new THREE.Scene();
+      if (THREE.RoomEnvironment) {
+        const pmrem = new THREE.PMREMGenerator(renderer);
+        scene.environment = pmrem.fromScene(new THREE.RoomEnvironment(), 0.04).texture;
+      }
+      const cam = new THREE.PerspectiveCamera(32, 1, .1, 2000);
+      scene.add(new THREE.HemisphereLight(0xffffff, 0x202028, scene.environment ? .25 : .8));
+      const key = new THREE.DirectionalLight(0xffffff, scene.environment ? 1.1 : 1.8); key.position.set(10, 16, 22); scene.add(key);
+      const rim = new THREE.DirectionalLight(0x9db8ff, scene.environment ? .8 : 1.4); rim.position.set(-18, 8, -14); scene.add(rim);
+
+      const ctl = new THREE.OrbitControls(cam, renderer.domElement);
+      ctl.enableDamping = true;
+      ctl.enablePan = false;
+      ctl.autoRotateSpeed = 1.4;
+      ctl.autoRotate = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // rolar a página passa por cima do modelo; Ctrl + rolagem (ou pinça) aproxima
+      box.addEventListener('wheel', e => { if (!e.ctrlKey) e.stopImmediatePropagation(); }, { capture: true, passive: true });
+
+      const spin = $('vspin');
+      const paintSpin = () => {
+        spin.setAttribute('aria-pressed', String(ctl.autoRotate));
+        spin.setAttribute('aria-label', ctl.autoRotate ? 'Pausar rotação automática' : 'Retomar rotação automática');
+        spin.innerHTML = ctl.autoRotate
+          ? '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>'
+          : '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';
+      };
+      paintSpin();
+      spin.addEventListener('click', () => { ctl.autoRotate = !ctl.autoRotate; paintSpin(); });
+
+      let home = null, cur = null, token = 0;
+      $('vreset').addEventListener('click', () => { if (home) { cam.position.copy(home); ctl.target.set(0, 0, 0); ctl.update(); } });
+
+      const size = () => {
+        const w = box.clientWidth, hgt = box.clientHeight;
+        renderer.setSize(w, hgt, false);
+        cam.aspect = w / hgt;
+        cam.updateProjectionMatrix();
+      };
+      const viewerResize = new ResizeObserver(size);
+      viewerResize.observe(box);
+      size();
+
+      let visible = true;
+      const viewerSeen = new IntersectionObserver(([en]) => { visible = en.isIntersecting; });
+      viewerSeen.observe(box);
+      const loop = () => { requestAnimationFrame(loop); if (!visible) return; ctl.update(); renderer.render(scene, cam); };
+      loop();
+
+      // lê o arquivo do modelo: JSON com a lista de materiais e, em base64, posições int16, normais int8 e índices
+      const build = (head, m) => {
+        const bin = atob(head.data), bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        const buf = bytes.buffer, base = 0, k = head.s / 32767;
+        const inner = new THREE.Group();
+        for (const p of head.parts) {
+          const q = new Int16Array(buf, base + p.p, p.nv * 3), nq = new Int8Array(buf, base + p.n, p.nv * 3);
+          const pos = new Float32Array(q.length), nor = new Float32Array(q.length);
+          for (let i = 0; i < q.length; i++) { pos[i] = q[i] * k; nor[i] = nq[i] / 127; }
+          const geo = new THREE.BufferGeometry();
+          geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+          geo.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
+          geo.setIndex(new THREE.BufferAttribute(p.w === 2 ? new Uint16Array(buf, base + p.i, p.ni) : new Uint32Array(buf, base + p.i, p.ni), 1));
+          const mat = new THREE.MeshStandardMaterial({
+            color: new THREE.Color(p.c).convertSRGBToLinear(), metalness: p.m, roughness: p.r,
+            transparent: p.o < 1, opacity: p.o, side: THREE.DoubleSide
+          });
+          inner.add(new THREE.Mesh(geo, mat));
+        }
+        inner.rotation.set(...m.rot.map(THREE.MathUtils.degToRad));
+        const outer = new THREE.Group();
+        outer.add(inner);
+        const bb = new THREE.Box3().setFromObject(outer);
+        inner.position.sub(bb.getCenter(new THREE.Vector3()));
+        outer.userData.rad = bb.getSize(new THREE.Vector3()).length() / 2;
+        return outer;
+      };
+
+      const cache = new Map();
+      const fetchModel = async (m, t) => {
+        const r = await fetch(m.file);
+        if (!r.ok) throw new Error(String(r.status));
+        const total = +r.headers.get('content-length') || 0;
+        const rd = r.body.getReader(), parts = [];
+        let got = 0;
+        for (;;) {
+          const { done, value } = await rd.read();
+          if (done) break;
+          parts.push(value); got += value.length;
+          if (t === token) load.textContent = total
+            ? `Carregando ${m.name}… ${Math.round(got / total * 100)}%`
+            : `Carregando ${m.name}… ${(got / 1048576).toFixed(1)} MB`;
+        }
+        return build(JSON.parse(await new Blob(parts).text()), m);
+      };
+
+      const show = async m => {
+        const t = ++token;
+        load.hidden = false;
+        load.textContent = `Carregando ${m.name}…`;
+        if (cur) cur.visible = false;
+        const obj = cache.get(m.file) || await fetchModel(m, t);
+        cache.set(m.file, obj);
+        if (t !== token) return;
+        if (cur) scene.remove(cur);
+        cur = obj; cur.visible = true; scene.add(cur);
+        const d = obj.userData.rad / Math.sin(THREE.MathUtils.degToRad(cam.fov / 2)) * 1.02;
+        cam.near = d / 100; cam.far = d * 10; cam.updateProjectionMatrix();
+        cam.position.copy(new THREE.Vector3(...m.view).normalize().multiplyScalar(d));
+        ctl.target.set(0, 0, 0);
+        ctl.minDistance = d * .3; ctl.maxDistance = d * 2.5;
+        ctl.update();
+        home = cam.position.clone();
+        $('vname').textContent = m.name;
+        $('vnote').textContent = 'Modelado no Fusion 360';
+        load.hidden = true;
+      };
+
+      const open = i => show(models[i]).catch(() => fail('Não foi possível carregar o modelo.'));
+      const pills = $('pills');
+      if (models.length > 1) {
+        pills.hidden = false;
+        pills.innerHTML = models.map((m, i) => `<button class="pill" type="button" aria-pressed="${i === 0}"></button>`).join('');
+        pills.querySelectorAll('.pill').forEach((p, i) => {
+          p.textContent = models[i].name;
+          p.title = `Arquivo de ${models[i].size}`;
+          p.addEventListener('click', () => {
+            pills.querySelectorAll('.pill').forEach(q => q.setAttribute('aria-pressed', String(q === p)));
+            open(i);
+          });
+        });
+      }
+      open(0);
+    }
+  }
+}
+</script>
+</body>
+</html>
